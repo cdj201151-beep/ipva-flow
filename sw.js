@@ -1,4 +1,4 @@
-const CACHE = 'ipva-flow-v4';
+const CACHE = 'ipva-flow-v5';
 const ASSETS = ['./', './index.html', './manifest.json', './favicon.ico', './icons/icon-192x192.png', './icons/icon-512x512.png', './icons/apple-touch-icon.png', './lib/xlsx.min.js', './lib/tesseract.min.js', './lib/worker.min.js', './lib/tesseract-core-simd-lstm.wasm.js', './lib/tesseract-core-lstm.wasm.js', './tessdata/chi_sim.traineddata.gz', './tessdata/eng.traineddata.gz'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS).catch(()=>{})).then(() => self.skipWaiting()));

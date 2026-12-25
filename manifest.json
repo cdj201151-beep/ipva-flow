@@ -1,7 +1,7 @@
 {
-  "name": "精准客流 · 数据整理",
-  "short_name": "客流数据",
-  "description": "IPVA 客流数据整理：粘贴/导入Excel/截图识别，本机生成表格并导出CSV",
+  "name": "客流明细 · 自定义排版",
+  "short_name": "客流明细",
+  "description": "导入 IPVA 导出的客流明细，用卡片/按日期/表格自由排版，手机查看更清楚",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F2F2F7",
