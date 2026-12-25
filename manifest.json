@@ -1,7 +1,7 @@
 {
-  "name": "精准客流 · IPVA",
-  "short_name": "精准客流",
-  "description": "IPVA 精准客流查询（官方页面同源镜像）",
+  "name": "精准客流 · 数据整理",
+  "short_name": "客流数据",
+  "description": "IPVA 客流数据整理：粘贴/导入Excel/截图识别，本机生成表格并导出CSV",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F2F2F7",
