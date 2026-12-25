@@ -6,271 +6,48 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="精准客流">
-<meta name="theme-color" content="#F2F2F7">
+<meta name="theme-color" content="#007AFF">
 <title>精准客流 · IPVA</title>
-<link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
-:root{--bg:#F2F2F7;--card:#fff;--line:#E5E5EA;--ink:#1C1C1E;--sub:#8E8E93;--teal:#007AFF;--teal-ink:#0062CC;--chip:#E9F2FF;--red:#FF3B30;--green:#34C759}
+:root{--bg:#F2F2F7;--card:#fff;--line:#E5E5EA;--ink:#1C1C1E;--sub:#8E8E93;--teal:#007AFF;--chip:#E9F2FF}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;font-size:15px;line-height:1.45}
-.wrap{max-width:520px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
-.page-head{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 14px}
-.page-head h1{font-size:28px;font-weight:800;margin:0;letter-spacing:-.5px}
-.head-actions{display:flex;gap:8px}
-.circ{width:36px;height:36px;border-radius:50%;border:0;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--teal);box-shadow:0 1px 4px rgba(0,0,0,.04)}
-.circ svg{width:19px;height:19px}
-.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.03)}
-.sec-title{font-size:13px;font-weight:700;color:var(--sub);margin:18px 6px 8px;letter-spacing:.3px}
-.sub{font-size:12.5px;color:var(--sub);line-height:1.6}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:12px 16px;background:var(--teal);color:#fff;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:480px;margin:0 auto;padding:calc(40px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border-radius:18px;padding:24px 20px;box-shadow:0 1px 4px rgba(0,0,0,.03);text-align:center}
+.logo{width:76px;height:76px;border-radius:20px;background:var(--teal);margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
+.logo svg{width:44px;height:44px;fill:#fff}
+h1{font-size:22px;font-weight:800;margin:0 0 8px}
+.sub{font-size:13.5px;color:var(--sub);line-height:1.65}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 18px;background:var(--teal);color:#fff;font-size:15px;font-weight:700;cursor:pointer;width:100%;margin-top:20px;text-decoration:none}
 .btn:active{opacity:.85}
-.btn.ghost{background:var(--chip);color:var(--teal-ink)}
-.btn.sm{padding:9px 12px;font-size:13.5px}
 .btn svg{width:18px;height:18px}
-.row{display:flex;gap:10px}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:6px}
-input[type=date],select,input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:15px;background:var(--bg);color:var(--ink);font-family:inherit}
-.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
-.badge.ok{background:#E9F9EF;color:#1A8A4A}
-.badge.off{background:var(--chip);color:var(--teal-ink)}
-.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
-.hint{font-size:12px;color:var(--sub);line-height:1.6;margin-top:8px}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.stat{background:var(--bg);border-radius:12px;padding:10px 8px;text-align:center}
-.stat .k{font-size:11px;color:var(--sub)}
-.stat .v{font-size:18px;font-weight:800;margin-top:3px;color:var(--teal-ink)}
-.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
-table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
-th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line)}
-th{background:var(--bg);font-size:12px;color:var(--sub);font-weight:700}
-tr:last-child td{border-bottom:0}
-td.num{text-align:right;font-variant-numeric:tabular-nums}
-#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:rgba(28,28,30,.92);color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:99;max-width:90vw;text-align:center}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.empty{text-align:center;color:var(--sub);font-size:13.5px;padding:26px 10px}
-.tabs{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:12px;margin-bottom:14px}
-.tabs button{flex:1;border:0;background:transparent;padding:9px 4px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--sub);cursor:pointer}
-.tabs button.on{background:var(--chip);color:var(--teal-ink)}
+.tip{margin-top:18px;text-align:left;background:var(--chip);border-radius:12px;padding:14px 16px;font-size:12.5px;color:#0062CC;line-height:1.7}
+.tip b{display:block;margin-bottom:4px;font-size:13px}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(0,122,255,.25);border-top-color:var(--teal);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
-<div id="toast"></div>
+<div class="wrap">
+  <div class="card">
+    <div class="logo"><svg viewBox="0 0 24 24"><rect x="3" y="10" width="4" height="11" rx="1"/><rect x="10" y="5" width="4" height="16" rx="1"/><rect x="17" y="8" width="4" height="13" rx="1"/></svg></div>
+    <h1>精准客流 · IPVA</h1>
+    <div class="sub"><span class="spin"></span>正在打开 IPVA 官方精准客流页面…</div>
+    <a class="btn" id="go" href="#">立即进入精准客流</a>
+    <div class="tip">
+      <b>使用说明</b>
+      1. 进入后即 IPVA 官方页面，输入账号密码登录一次。<br>
+      2. 登录后按官方菜单选日期、查精准客流，功能与电脑端一致。<br>
+      3. 建议在 Safari 点「分享 → 添加到主屏幕」，以后从桌面图标直接打开，登录态会保留。
+    </div>
+  </div>
+</div>
 <script>
-/* ===== 代理地址：部署 Worker 后自动填入 ===== */
-var WORKER_ORIGIN = 'https://ipva-flow-proxy.cdj201151-beep.workers.dev';
-
-var ICON = {
-  login: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>',
-  refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',
-  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
-};
-
-var KEY = 'ipva_flow_state_v1';
-var state = { token:'', tokenAt:0, sitekey:'', sites:[], date:'', cached:{} };
-var ui = { tab:'detail', loading:false, result:null, err:'' };
-
-function load(){ try{ var d=JSON.parse(localStorage.getItem(KEY)||'null'); if(d) Object.assign(state,d); }catch(e){} }
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
-function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove('show');},2600); }
-function pad2(n){ return n<10?'0'+n:''+n; }
-function fmtDate(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
-function yesterday(){ var d=new Date(); d.setDate(d.getDate()-1); return fmtDate(d); }
-function tokenValid(){ return !!state.token && (Date.now()-state.tokenAt < 1000*60*100); }
-
-/* ---------- 接口 ---------- */
-async function api(path, body, needAuth){
-  var headers = { 'Content-Type':'application/json' };
-  if (needAuth) headers['Authorization'] = 'Bearer ' + state.token;
-  var r = await fetch(WORKER_ORIGIN + path, { method:'POST', headers:headers, body:JSON.stringify(body||{}) });
-  // 服务端可能在响应头里续期 token
-  var newTok = r.headers.get('Authorization') || r.headers.get('refreshtoken');
-  if (newTok) { state.token = newTok.replace(/^Bearer\s+/i,''); state.tokenAt = Date.now(); save(); }
-  var txt = await r.text();
-  var d; try{ d = JSON.parse(txt); }catch(e){ d = { raw:txt }; }
-  if (r.status === 401) { state.token=''; save(); throw new Error('登录已过期，请重新登录 IPVA'); }
-  return d;
-}
-
-function detailBody(dateStr, sitekey, page){
-  return {
-    userId:'', lang:'zh-cn', menuId:'3000101',
-    params:{
-      isClose:0, module:'BM00019S002', accurateType:'5',
-      dateType:'d', beginDate:dateStr.replace(/-/g,'/'), endDate:dateStr.replace(/-/g,'/'),
-      SiteTreeSelects: sitekey ? [{source:'0',type:'0',code:sitekey,operators:[]}] : [],
-      pageSize:50, page:page||1, orderbyName:'time', sortDesc:'asc'
-    }
-  };
-}
-
-async function fetchSites(){
-  if (!tokenValid()) { toast('请先登录 IPVA'); return; }
-  try{
-    var d = await api('/api/zh-cn/SiteTree/GetTrafficSites', {
-      userId:'', lang:'zh-cn', menuId:'3000101',
-      params:{ businessKey:'BM00019S002', dateType:'d', isSingleSite:false }
-    }, true);
-    var list = [];
-    function walk(nodes){ (nodes||[]).forEach(function(n){ if(n.sitekey && n.name) list.push({key:n.sitekey,name:n.name}); if(n.children) walk(n.children); }); }
-    walk(d && (d.siteList||d.SiteList||d.data||d.list));
-    if (list.length) { state.sites=list; save(); render(); toast('已获取 '+list.length+' 个门店'); }
-    else toast('未能解析门店列表，可直接填门店编码');
-  }catch(e){ toast('获取门店失败：'+e.message); }
-}
-
-async function query(){
-  if (!tokenValid()) { toast('请先登录 IPVA'); return; }
-  if (WORKER_ORIGIN.indexOf('__WORKER')===0) { toast('尚未配置代理地址'); return; }
-  ui.loading=true; ui.err=''; render();
-  try{
-    var d = await api('/api/zh-cn/accurate/storeFlowV1/surveyTable', detailBody(state.date, state.sitekey, 1), true);
-    ui.result = d;
-    state.cached[state.date] = d;
-    save();
-    if (!findRows(d)) ui.err = '接口已返回，但当前日期/门店可能无数据（可换个日期或门店试试）';
-  }catch(e){ ui.err = e.message; ui.result=null; }
-  ui.loading=false; render();
-}
-
-function findRows(d){
-  if (!d || typeof d!=='object') return null;
-  var keys = Object.keys(d);
-  for (var i=0;i<keys.length;i++){
-    if (Array.isArray(d[keys[i]]) && d[keys[i]].length && typeof d[keys[i]][0]==='object') return d[keys[i]];
-  }
-  return null;
-}
-
-var FIELD = {
-  time:'日期', dataTime:'日期', date:'日期', shopName:'店铺', storeName:'店铺', siteName:'门店',
-  InNum:'进店客流', trafficIn:'进店客流', indoorCount:'进店客流', customerNum:'顾客数',
-  trafficPast:'过店客流', outdoorCount:'过店客流', outSum:'出店客流', trafficOut:'出店客流',
-  indoorRate:'进店转化率', avgWanderTime:'平均游逛时长', stayLengthAvg2:'平均游逛时长',
-  totalCount:'总数', total:'合计'
-};
-function isNum(v){ return typeof v==='number' || (typeof v==='string' && v!=='' && !isNaN(Number(v)) && /^[\d.\-+]+$/.test(v)); }
-
-function renderTable(rows){
-  if (!rows || !rows.length) return '<div class="empty">暂无数据</div>';
-  var cols = Object.keys(rows[0]).filter(function(k){ return typeof rows[0][k]!=='object'; });
-  var h = '<div class="tbl-wrap"><table><thead><tr>';
-  cols.forEach(function(c){ h += '<th>'+(FIELD[c]||c)+'</th>'; });
-  h += '</tr></thead><tbody>';
-  rows.slice(0,60).forEach(function(r){
-    h += '<tr>';
-    cols.forEach(function(c){ var v=r[c]; h += '<td'+(isNum(v)?' class="num"':'')+'>'+(v==null?'':String(v))+'</td>'; });
-    h += '</tr>';
-  });
-  h += '</tbody></table></div>';
-  return h;
-}
-
-/* ---------- 登录 ---------- */
-function doLogin(){
-  if (WORKER_ORIGIN.indexOf('__WORKER')===0) { toast('尚未配置代理地址'); return; }
-  var w = window.open(WORKER_ORIGIN + '/ipva/', 'ipvaLogin', 'width=440,height=760');
-  if (!w) toast('请允许弹出窗口后重试');
-  else toast('在打开的窗口里登录 IPVA，成功后自动返回');
-}
-window.addEventListener('message', function(e){
-  if (!e.origin || e.origin !== WORKER_ORIGIN) return;
-  if (e.data && e.data.type === 'IPVA_TOKEN' && e.data.token) {
-    state.token = e.data.token; state.tokenAt = Date.now(); save();
-    toast('已自动获取登录态'); render();
-    try{ if(e.source) e.source.close(); }catch(err){}
-  }
-});
-
-/* ---------- 渲染 ---------- */
-function render(){
-  var logged = tokenValid();
-  var h = '';
-  h += '<div class="page-head"><h1>精准客流</h1><div class="head-actions">' +
-       '<button class="circ" data-action="login" title="登录 IPVA">'+ICON.login+'</button>' +
-       '<button class="circ" data-action="refresh" title="刷新门店">'+ICON.refresh+'</button>' +
-       '</div></div>';
-
-  h += '<div class="card" style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px">' +
-       '<div><div style="font-weight:800;font-size:16px">蔡一铭 · IPVA 客流</div>' +
-       '<div class="sub" style="margin-top:2px">'+(logged?'登录态已就绪，选日期即可查询':'尚未登录，点右侧登录 IPVA')+'</div></div>' +
-       '<span class="badge '+(logged?'ok':'off')+'"><i class="dot"></i>'+(logged?'已登录':'未登录')+'</span>' +
-       '</div>';
-
-  var autoMode = WORKER_ORIGIN.indexOf('__WORKER') !== 0;
-  if (!logged) {
-    h += '<div class="card">';
-    if (autoMode) {
-      h += '<button class="btn" data-action="login">'+ICON.login+' 登录 IPVA（自动获取 token）</button>' +
-           '<div class="hint">点击后会打开 IPVA 登录页，输入账号密码登录一次即可，系统自动保存登录态，无需手动复制 token。</div>';
-    } else {
-      h += '<div class="field"><label>方式一 · 打开 IPVA 登录</label>' +
-           '<button class="btn ghost" data-action="openIpva">在浏览器打开 IPVA 官网登录</button></div>' +
-           '<div class="field"><label>方式二 · 粘贴登录 token（登录 F12 复制 Authorization）</label>' +
-           '<input type="text" id="tokInp" placeholder="粘贴 Bearer 后面的 JWT 或完整 Authorization"></div>' +
-           '<button class="btn" data-action="saveTok">保存 token 并查询</button>' +
-           '<div class="hint">配置好 Cloudflare 中转后，可升级为「登录即自动获取 token」，无需手动粘贴。</div>';
-    }
-    h += '</div>';
-  }
-
-  h += '<div class="tabs">' +
-       '<button data-action="tab" data-v="detail" class="'+(ui.tab==='detail'?'on':'')+'">客流明细</button>' +
-       '<button data-action="tab" data-v="period" class="'+(ui.tab==='period'?'on':'')+'">时段流量</button>' +
-       '<button data-action="tab" data-v="rank" class="'+(ui.tab==='rank'?'on':'')+'">流量排行</button>' +
-       '</div>';
-
-  h += '<div class="card">' +
-       '<div class="field"><label>选择日期</label><input type="date" id="dateInp" value="'+(state.date||yesterday())+'"></div>' +
-       '<div class="field"><label>门店（可选，留空查全部）</label>' +
-       (state.sites.length
-         ? '<select id="siteSel"><option value="">全部门店</option>'+state.sites.map(function(s){return '<option value="'+s.key+'"'+(s.key===state.sitekey?' selected':'')+'>'+s.name+'</option>';}).join('')+'</select>'
-         : '<input type="text" id="siteInp" placeholder="可留空，或填门店编码 sitekey" value="'+(state.sitekey||'')+'">') +
-       '</div>' +
-       '<button class="btn" data-action="query">'+(ui.loading?'查询中…':ICON.search+' 查询精准客流')+'</button>' +
-       '<div class="hint">数据来自 IPVA「精准客流」，首次使用需先登录。</div>' +
-       '</div>';
-
-  if (ui.err) h += '<div class="card"><div class="empty" style="color:var(--red)">'+ui.err+'</div></div>';
-  if (ui.result) {
-    var rows = findRows(ui.result);
-    h += '<div class="card"><div style="font-weight:800;margin-bottom:10px">'+(state.date||yesterday())+' 客流明细</div>' +
-         renderTable(rows) + '</div>';
-  }
-
-  h += '<div class="sub" style="text-align:center;margin:14px 6px;line-height:1.6">登录态与查询结果仅保存在本机浏览器 · 数据不上传任何第三方</div>';
-  document.getElementById('app').innerHTML = h;
-}
-
-document.addEventListener('click', function(e){
-  var el = e.target.closest('[data-action]');
-  if (!el) return;
-  var a = el.dataset.action;
-  if (a==='login'){ doLogin(); return; }
-  if (a==='openIpva'){ window.open('https://apple.winneryun.com/#/storeFlowV1','_blank','noopener'); return; }
-  if (a==='saveTok'){
-    var v=(document.getElementById('tokInp').value||'').trim();
-    if(!v){ toast('请先粘贴 token'); return; }
-    state.token=v.replace(/^Bearer\s+/i,''); state.tokenAt=Date.now(); save();
-    toast('已保存登录态'); query(); return;
-  }
-  if (a==='refresh'){ fetchSites(); return; }
-  if (a==='query'){ state.date=document.getElementById('dateInp').value; var s=document.getElementById('siteSel')||document.getElementById('siteInp'); state.sitekey=s?s.value:''; save(); query(); return; }
-  if (a==='tab'){ ui.tab=el.dataset.v; ui.result=null; ui.err=''; render(); return; }
-});
-document.addEventListener('change', function(e){
-  if (e.target.id==='dateInp'){ state.date=e.target.value; save(); }
-  if (e.target.id==='siteSel'){ state.sitekey=e.target.value; save(); }
-});
-
-load();
-if (!state.date) state.date = yesterday();
-render();
-if (tokenValid()) fetchSites();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+var MIRROR = 'https://ipva-flow-proxy.cdj201151-beep.workers.dev/ipva/';
+document.getElementById('go').href = MIRROR;
+setTimeout(function(){ location.replace(MIRROR); }, 1200);
 </script>
 </body>
 </html>

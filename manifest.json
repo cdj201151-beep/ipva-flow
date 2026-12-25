@@ -1,7 +1,7 @@
 {
   "name": "精准客流 · IPVA",
   "short_name": "精准客流",
-  "description": "IPVA 精准客流查询，登录后选日期自动抓取客流明细",
+  "description": "IPVA 精准客流查询（官方页面同源镜像）",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F2F2F7",

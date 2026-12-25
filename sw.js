@@ -1,4 +1,4 @@
-const CACHE = 'ipva-flow-v2';
+const CACHE = 'ipva-flow-v3';
 const ASSETS = ['./', './index.html', './manifest.json', './favicon.ico', './icons/icon-192x192.png', './icons/icon-512x512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
